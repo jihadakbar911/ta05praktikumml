@@ -1,0 +1,146 @@
+/* Tipografi dasar dan variabel tema */
+:root {
+  --bg: #0b1220;
+  --surface: #0f172a;
+  --muted-surface: #111827;
+  --card: #0b1220;
+  --text: #e5e7eb;
+  --muted: #94a3b8;
+  --primary: #2563eb;
+  --primary-600: #1d4ed8;
+  --ring: rgba(37, 99, 235, 0.35);
+  --border: #1f2937;
+  --success-bg: #052e1b;
+  --success-fg: #22c55e;
+  --info-bg: #0b274b;
+  --info-fg: #60a5fa;
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  background: linear-gradient(180deg, #0b1220 0%, #0a0f1a 100%);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+.container {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+/* Header */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  backdrop-filter: saturate(180%) blur(10px);
+  background: rgba(11, 18, 32, 0.65);
+  border-bottom: 1px solid var(--border);
+}
+
+.brand { display: flex; align-items: center; gap: 16px; }
+.logo {
+  width: 40px; height: 40px; border-radius: 10px;
+  display: grid; place-items: center;
+  background: radial-gradient(100% 100% at 50% 0%, #3b82f6 0%, #1e40af 100%);
+  color: white; font-weight: 700;
+  box-shadow: 0 10px 30px rgba(37,99,235,.35);
+}
+.title { margin: 0; font-size: 1.25rem; font-weight: 700; }
+.subtitle { margin: 2px 0 0; color: var(--muted); font-size: .95rem; }
+
+/* Grid utama */
+.grid {
+  display: grid;
+  grid-template-columns: 1.2fr .8fr;
+  gap: 24px;
+}
+@media (max-width: 900px) {
+  .grid { grid-template-columns: 1fr; }
+}
+
+/* Kartu */
+.card {
+  background: linear-gradient(180deg, var(--surface) 0%, #0b1325 100%);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.02);
+}
+.card-title { margin: 0 0 8px; font-size: 1.1rem; font-weight: 700; }
+.muted { color: var(--muted); margin: 0 0 16px; }
+
+/* Form */
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 16px;
+}
+@media (max-width: 680px) {
+  .form-grid { grid-template-columns: 1fr; }
+}
+.form-field { display: flex; flex-direction: column; gap: 6px; }
+.form-field label { font-weight: 600; font-size: .9rem; color: #cbd5e1; }
+.form-field input[type="number"] {
+  width: 100%;
+  appearance: textfield;
+  background: var(--muted-surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  outline: none;
+  transition: border-color .2s, box-shadow .2s, background .2s;
+}
+.form-field input[type="number"]:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px var(--ring);
+  background: #0e1629;
+}
+
+/* Tombol */
+.button {
+  display: inline-flex; align-items: center; justify-content: center;
+  gap: 8px; padding: 12px 14px; border-radius: 12px;
+  border: 1px solid transparent; cursor: pointer; font-weight: 700;
+  transition: transform .05s ease, box-shadow .2s ease, background .2s;
+}
+.button.primary {
+  background: linear-gradient(180deg, var(--primary) 0%, var(--primary-600) 100%);
+  color: white; box-shadow: 0 10px 30px rgba(37,99,235,.35);
+}
+.button.primary:hover { transform: translateY(-1px); }
+.button.primary:active { transform: translateY(0); }
+.button.full { width: 100%; margin-top: 4px; }
+
+/* Alert */
+.alert {
+  margin-top: 16px; border-radius: 12px; padding: 14px 16px; border: 1px solid var(--border);
+}
+.alert.info { background: var(--info-bg); color: var(--info-fg); }
+.alert.success { background: var(--success-bg); color: var(--success-fg); }
+
+/* Galeri */
+.gallery {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+.gallery-item { background: #0b1325; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+.gallery-item img { width: 100%; display: block; object-fit: cover; }
+.gallery-item figcaption { padding: 8px 10px; color: var(--muted); font-size: .85rem; border-top: 1px solid var(--border); }
+
+@media (min-width: 420px) {
+  .gallery { grid-template-columns: 1fr 1fr; }
+}
+@media (min-width: 1000px) {
+  .gallery { grid-template-columns: 1fr; }
+}
+
+/* Footer */
+.site-footer { border-top: 1px solid var(--border); margin-top: 24px; padding: 20px 0; color: var(--muted); }
+

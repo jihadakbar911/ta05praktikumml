@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Aplikasi web sederhana untuk prediksi risiko diabetes menggunakan Decision Tree (Model B).">
+    <meta name="theme-color" content="#2563eb">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='img/feature_importance_model_B.png') }}">
+    <title>Prediksi Diabetes — Model B</title>
+    <!-- Catatan: Gaya dipindahkan ke static/style.css -->
+    <!-- Jika Anda menjalankan ulang EDA, pastikan gambar di static/img terbaru -->
+    <!-- Gambar: heatmap_korelasi.png, distribusi_glukosa.png, boxplot_bmi.png, perbandingan_confusion_matrix.png, pohon_keputusan_model_B.png -->
+    <!-- Semua berada di folder static/img/ -->
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <div class="brand">
+                <div class="logo">DT</div>
+                <div>
+                    <h1 class="title">Prediksi Diabetes</h1>
+                    <p class="subtitle">Decision Tree — Model B (Pruned)</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="grid">
+            <article class="card">
+                <h2 class="card-title">Formulir Prediksi</h2>
+                <p class="muted">Masukkan 8 fitur pasien lalu klik prediksi.</p>
+                <form action="{{ url_for('predict') }}" method="post" class="form-grid" novalidate>
+                    <div class="form-field">
+                        <label for="Pregnancies">Kehamilan (Pregnancies)</label>
+                        <input type="number" id="Pregnancies" name="Pregnancies" step="1" inputmode="numeric" min="0" placeholder="Contoh: 2" required value="0">
+                    </div>
+                    <div class="form-field">
+                        <label for="Glucose">Glukosa (Glucose)</label>
+                        <input type="number" id="Glucose" name="Glucose" step="1" inputmode="numeric" min="0" placeholder="mg/dL, contoh: 120" required value="120">
+                    </div>
+                    <div class="form-field">
+                        <label for="BloodPressure">Tekanan Darah (BloodPressure)</label>
+                        <input type="number" id="BloodPressure" name="BloodPressure" step="1" inputmode="numeric" min="0" placeholder="mmHg, contoh: 70" required value="70">
+                    </div>
+                    <div class="form-field">
+                        <label for="SkinThickness">Ketebalan Kulit (SkinThickness)</label>
+                        <input type="number" id="SkinThickness" name="SkinThickness" step="1" inputmode="numeric" min="0" placeholder="mm, contoh: 20" required value="20">
+                    </div>
+                    <div class="form-field">
+                        <label for="Insulin">Insulin</label>
+                        <input type="number" id="Insulin" name="Insulin" step="1" inputmode="numeric" min="0" placeholder="mU/L, contoh: 0" required value="0">
+                    </div>
+                    <div class="form-field">
+                        <label for="BMI">BMI</label>
+                        <input type="number" id="BMI" name="BMI" step="any" inputmode="decimal" min="0" placeholder="kg/m², contoh: 30.0" required value="30.0">
+                    </div>
+                    <div class="form-field">
+                        <label for="DiabetesPedigreeFunction">Riwayat Diabetes (DPF)</label>
+                        <input type="number" id="DiabetesPedigreeFunction" name="DiabetesPedigreeFunction" step="any" inputmode="decimal" min="0" placeholder="contoh: 0.5" required value="0.5">
+                    </div>
+                    <div class="form-field">
+                        <label for="Age">Usia (Age)</label>
+                        <input type="number" id="Age" name="Age" step="1" inputmode="numeric" min="1" placeholder="tahun, contoh: 30" required value="30">
+                    </div>
+
+                    <button type="submit" class="button primary full">Prediksi Sekarang</button>
+                </form>
+
+                {% if prediction_result %}
+                <div id="result" class="alert info">
+                    <strong>Hasil Prediksi</strong><br>
+                    {{ prediction_result }}
+                </div>
+                {% endif %}
+            </article>
+
+            <aside class="card">
+                <h2 class="card-title">Insight & Visualisasi</h2>
+                <p class="muted">Ringkasan EDA dan model untuk pemahaman cepat.</p>
+                <div class="gallery">
+                    <figure class="gallery-item">
+                        <img src="{{ url_for('static', filename='img/heatmap_korelasi.png') }}" alt="Heatmap Korelasi" loading="lazy">
+                        <figcaption>Heatmap Korelasi</figcaption>
+                    </figure>
+                    <figure class="gallery-item">
+                        <img src="{{ url_for('static', filename='img/distribusi_glukosa.png') }}" alt="Distribusi Glukosa" loading="lazy">
+                        <figcaption>Distribusi Glukosa</figcaption>
+                    </figure>
+                    <figure class="gallery-item">
+                        <img src="{{ url_for('static', filename='img/boxplot_bmi.png') }}" alt="Boxplot BMI" loading="lazy">
+                        <figcaption>Boxplot BMI</figcaption>
+                    </figure>
+                    <figure class="gallery-item">
+                        <img src="{{ url_for('static', filename='img/perbandingan_confusion_matrix.png') }}" alt="Perbandingan Confusion Matrix" loading="lazy">
+                        <figcaption>Perbandingan Confusion Matrix</figcaption>
+                    </figure>
+                    <figure class="gallery-item">
+                        <img src="{{ url_for('static', filename='img/pohon_keputusan_model_B.png') }}" alt="Pohon Keputusan Model B" loading="lazy">
+                        <figcaption>Pohon Keputusan Model B</figcaption>
+                    </figure>
+                </div>
+            </aside>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>© 2025 Praktikum Machine Learning — Decision Tree (Model B)</p>
+        </div>
+    </footer>
+</body>
+</html>
